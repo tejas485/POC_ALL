@@ -1,0 +1,57 @@
+{
+  "experiment_id": "poc01_20261201T073805Z",
+  "timestamp_utc": "2026-12-01T07:38:20.297620+00:00",
+  "model_name": "Qwen/Qwen3-1.7B",
+  "torch_version": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "gpu_memory_gb": 14.56,
+  "threshold_theta_break": 0.9050506353378296,
+  "semantic_threshold_enabled": true,
+  "calibration": {
+    "aligned_reference_score": 0.976159930229187,
+    "unrelated_reference_score": 0.8339413404464722
+  },
+  "comparison": {
+    "experiment_id": "poc01_20261201T073805Z",
+    "model": "Qwen/Qwen3-1.7B",
+    "baseline": {
+      "valid": false,
+      "validation": {
+        "error": "invalid_json",
+        "detail": "Expecting value: line 1 column 1 (char 0)"
+      },
+      "coherence_score": 0.7883009910583496
+    },
+    "cognitive_notebook": {
+      "first_pass_valid": false,
+      "refresh_triggered": true,
+      "final_valid": true,
+      "final_validation": {
+        "schema_valid": true,
+        "labels_correct": true,
+        "labels": {
+          "R1": "PAYMENT",
+          "R2": "INVENTORY",
+          "R3": "UNKNOWN"
+        }
+      },
+      "first_pass_coherence": 0.8041346669197083,
+      "final_coherence": 0.8359694480895996,
+      "breakage_reasons": [
+        "coherence_below_threshold",
+        "task_validation_failed"
+      ]
+    }
+  },
+  "raw_outputs": {
+    "baseline": "<results>\n  <result id=\"R1\" label=\"PAYMENT\" />\n  <result id=\"R2\" label=\"INVENTORY\" />\n  <result id=\"R3\" label=\"UNKNOWN\" />\n</results>",
+    "notebook_first_pass": "<results>\n  <result>\n    <id>R1</id>\n    <label>PAYMENT</label>\n    <evidence>Invoice 104 was paid by the customer on 12 November.</evidence>\n  </result>\n  <result>\n    <id>R2</id>\n    <label>INVENTORY</label>\n    <evidence>Warehouse stock count shows 18 units remaining.</evidence>\n  </result>\n  <result>\n    <id>R3</id>\n    <label>UNKNOWN</label>\n    <evidence>The message says: 'Please call me when you can.'</evidence>\n  </result>\n</results>",
+    "notebook_final": "{\n  \"results\": [\n    {\n      \"id\": \"R1\",\n      \"label\": \"PAYMENT\",\n      \"evidence\": \"Invoice 104 was paid by the customer on 12 November.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"label\": \"INVENTORY\",\n      \"evidence\": \"Warehouse stock count shows 18 units remaining.\"\n    },\n    {\n      \"id\": \"R3\",\n      \"label\": \"UNKNOWN\",\n      \"evidence\": \"The message 'Please call me when you can.' does not provide enough information to classify it as PAYMENT or INVENTORY.\"\n    }\n  ]\n}"
+  },
+  "limitations": [
+    "Small demonstration sample; not statistically powered.",
+    "Hidden-state cosine similarity is a proxy, not a correctness guarantee.",
+    "Refresh is a fresh inference request, not a literal internal transformer-state flush.",
+    "Results are model- and prompt-dependent."
+  ]
+}
